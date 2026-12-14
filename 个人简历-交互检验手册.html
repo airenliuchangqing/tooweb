@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="刘先生个人简历 - 质量管理 · 体系管理 · AI应用工程师">
+<title>刘先生 · 企业首席质量官 · 体系工程师 · AI应用工程师 </title>
+
+<!-- 字体使用本机宋体与黑体，不向外部站点请求资源。 -->
+
+<style>
+/* ============================================================
+   令牌层
+   概念：质量控制图 Control Chart —— 体系工程师的「纸张」
+   色调：暖调纸白 + 深墨字 + 琥珀强调色（亮色主题 · 老年友好高对比）
+   ============================================================ */
+:root {
+  /* 语义色 —— 暖调纸白底 + 深墨字，非纯白非纯黑，护眼且高对比 */
+  --paper: #f7f4ee;            /* 暖调纸白（米白，非刺眼纯白） */
+  --paper-2: #efe9dc;
+  --ink: #2b2620;              /* 深墨（暖调近黑，非纯黑 #000） */
+  --ink-2: #4a4238;            /* 次深 */
+  --ink-3: #6b6255;            /* 中灰（正文辅助，对比度仍达标） */
+  --accent: #8a5a0a;           /* 深琥珀金 —— 文字强调色（白底对比 5.4:1） */
+  --accent-btn: #a05f08;       /* 深琥珀金按钮底（配白字对比 5:1） */
+  --accent-ink: #fff8ec;
+  --accent-soft: rgba(138, 90, 10, 0.10);
+  --line: rgba(74, 66, 56, 0.18);
+  --line-strong: rgba(74, 66, 56, 0.34);
+  --pass: #176a45;             /* 深绿（受控）—— 文字色对比 5.5:1 */
+  --pass-soft: rgba(31, 122, 82, 0.10);
+
+  /* 字阶 —— 老年友好整体放大 */
+  --fs-hero: clamp(2.7rem, 6.8vw, 5.1rem);
+  --fs-h1: clamp(1.6rem, 3.1vw, 2.3rem);
+  --fs-body: 1.12rem;
+  --fs-sm: 1.05rem;
+  --fs-xs: 0.95rem;
+  --fs-num: clamp(2.2rem, 4.5vw, 3.4rem);
+
+  /* 间距 */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 16px; --sp-4: 24px;
+  --sp-5: 40px; --sp-6: 64px; --sp-7: 96px;
+
+  /* 圆角/阴影 */
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px;
+  --shadow-2: 0 12px 32px rgba(43, 38, 32, 0.12);
+
+  /* 动效 */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 360ms; --dur-lg: 720ms;
+
+  /* 字体 */
+  --font-display: 'Archivo Black', 'Noto Sans SC', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.75;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ============================================================
+   纸张纹理（工程图纸感：坐标纸 + 柔和暖光）
+   ============================================================ */
+.paper-grain {
+  position: fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(70rem 50rem at 18% -6%, rgba(185,118,10,0.06), transparent 55%),
+    radial-gradient(60rem 46rem at 95% 8%, rgba(31,122,82,0.05), transparent 55%);
+}
+.paper-grain::after {
+  content:""; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(74,66,56,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,66,56,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 95% 75% at 50% 15%, black 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 15%, black 15%, transparent 80%);
+}
+.noise {
+  position: fixed; inset:0; z-index:1; pointer-events:none; opacity:0.025;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   贯穿全页的控制限（UCL / CL / LCL 虚线 + 标签）
+   ============================================================ */
+.limit-line {
+  position: fixed; left:0; right:0; z-index:0; pointer-events:none;
+  height:1px; border-top:1px dashed var(--line-strong);
+}
+.limit-line .lim-tag {
+  position:absolute; top:-14px; right:20px;
+  font-family: var(--font-mono); font-size:0.68rem; letter-spacing:0.14em;
+  color: var(--ink-3);
+}
+.limit-ucl { top: 22vh; }
+.limit-cl  { top: 50vh; border-top-color: rgba(185,118,10,0.30); }
+.limit-lcl { top: 78vh; }
+
+/* 滚动进度游标 */
+.scroll-cursor {
+  position: fixed; top:0; left:0; z-index:50; pointer-events:none;
+  height:2px; width:0;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(185,118,10,0.5);
+}
+
+/* ============================================================
+   主容器
+   ============================================================ */
+.wrap {
+  position:relative; z-index:2;
+  max-width: 1240px; margin:0 auto;
+  padding: 0 var(--sp-4) var(--sp-7);
+}
+
+/* ============================================================
+   页眉（图号栏，像图纸标题栏）
+   ============================================================ */
+.titleblock {
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+  padding: 20px 0 14px;
+  border-bottom: 2px solid var(--line-strong);
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  color: var(--ink-3); letter-spacing: 0.06em;
+}
+.titleblock .tb-no {
+  font-size:1.1rem; color: var(--accent); font-weight:600;
+}
+.titleblock .tb-live { margin-left:auto; display:flex; align-items:center; gap:8px; color: var(--pass); }
+.titleblock .tb-live .dot {
+  width:7px; height:7px; border-radius:50%; background:var(--pass);
+  box-shadow:0 0 8px var(--pass); animation: blink 2.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ============================================================
+   Hero —— 左侧大字 + 右侧「控制图」SVG
+   ============================================================ */
+.hero {
+  display:grid; grid-template-columns: 1.05fr 1fr;
+  gap: var(--sp-5); align-items:center;
+  padding: var(--sp-6) 0 var(--sp-5);
+  position:relative;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing:0.22em; color: var(--accent);
+  margin-bottom: var(--sp-3);
+}
+.hero-eyebrow::before { content:""; width:30px; height:1px; background:var(--accent); }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero); line-height:1.04;
+  letter-spacing: -0.02em; font-weight:900;
+  margin-bottom: var(--sp-3);
+}
+/* 姓名「描边书写」效果：底色描边 + 渐显填充 */
+.hero h1 .name-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+.hero h1 .accent {
+  background: linear-gradient(115deg, #b9760a, #d4932a, #b9760a);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.role-line { display:flex; flex-wrap:wrap; gap:10px; margin-bottom: var(--sp-4); }
+.role-tag {
+  font-size: var(--fs-sm); font-weight:600; padding:6px 16px;
+  border-radius:3px; border:1px solid var(--line-strong);
+  background: rgba(255,255,255,0.55);
+  letter-spacing:0.03em;
+}
+.role-tag.hl { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.tagline { color: var(--ink-2); font-size: var(--fs-body); max-width:42ch; margin-bottom: var(--sp-5); }
+.tagline strong { color: var(--ink); }
+
+.hero-actions { display:flex; flex-wrap:wrap; gap:14px; }
+.btn {
+  display:inline-flex; align-items:center; gap:10px;
+  min-height:48px; padding:0 24px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-body); font-size: var(--fs-sm); font-weight:600;
+  text-decoration:none; cursor:pointer;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.btn-primary { background: var(--accent-btn); color: var(--accent-ink); box-shadow:0 4px 20px rgba(185,118,10,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow:0 8px 28px rgba(185,118,10,0.4); }
+.btn-ghost { background:transparent; color:var(--ink-2); border:1px solid var(--line-strong); }
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent); transform: translateY(-2px); }
+
+/* 控制图 SVG 容器 */
+.chart-box { position:relative; display:flex; align-items:center; justify-content:center; min-height:320px; }
+.chart-box svg { width:100%; max-width:400px; height:auto; }
+
+/* ============================================================
+   KPI 读数条（像仪表读数，带刻度下划线）
+   ============================================================ */
+.kpi-strip {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap: var(--sp-3); margin: var(--sp-4) 0 var(--sp-5);
+}
+.kpi {
+  position:relative; padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  background: rgba(255,255,255,0.6);
+  border:1px solid var(--line); border-radius: var(--r-md);
+  overflow:hidden;
+  transition: transform var(--dur) var(--ease), border-color var(--dur);
+}
+.kpi:hover { transform: translateY(-3px); border-color: var(--accent); }
+.kpi .kpi-num {
+  font-family: var(--font-mono); font-weight:600;
+  font-size: var(--fs-num); line-height:1.1; color:var(--ink);
+}
+.kpi .kpi-num .unit { font-size:1.05rem; color:var(--accent); margin-left:2px; }
+.kpi .kpi-label {
+  font-size: var(--fs-xs); color: var(--ink-3);
+  letter-spacing:0.08em; margin-top:6px;
+  display:flex; align-items:center; gap:8px;
+}
+/* 刻度下划线（读数刻度） */
+.kpi .kpi-label::after {
+  content:""; flex:1; height:5px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 8px);
+}
+
+/* ============================================================
+   区块标题（图号 + 标题 + 控制限符号）
+   ============================================================ */
+.section-head {
+  display:flex; align-items:baseline; gap:14px;
+  margin: var(--sp-6) 0 var(--sp-4);
+  padding-bottom:12px; border-bottom:1px solid var(--line);
+}
+.section-head .idx { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent); letter-spacing:0.1em; }
+.section-head h2 { font-family: var(--font-display); font-size: var(--fs-h1); line-height:1.05; letter-spacing:-0.01em; }
+.section-head .rule { flex:1; height:1px; align-self:center; background: linear-gradient(90deg, var(--line-strong), transparent); }
+
+/* ============================================================
+   网格 / 面板
+   ============================================================ */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap: var(--sp-4); }
+
+.panel {
+  background: rgba(255,255,255,0.6);
+  border:1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  position:relative;
+  transition: transform var(--dur) var(--ease), border-color var(--dur), box-shadow var(--dur);
+}
+.panel:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); }
+/* 图纸四角批注标记 */
+.panel::before {
+  content:""; position:absolute; top:-1px; left:-1px; width:14px; height:14px;
+  border-top:2px solid var(--accent); border-left:2px solid var(--accent);
+  opacity:0; transition: opacity var(--dur);
+}
+.panel:hover::before { opacity:1; }
+
+/* 信息行 */
+.info-row {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 14px; border-radius: var(--r-sm);
+  border:1px solid transparent;
+  transition: background var(--dur), border-color var(--dur);
+}
+.info-row:hover { background: rgba(74,66,56,0.05); border-color: var(--line); }
+.info-row .ic {
+  flex-shrink:0; width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+  border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); font-size:1.05rem;
+}
+.info-row .k { color: var(--ink-3); font-size: var(--fs-sm); flex-shrink:0; }
+.info-row .v { color: var(--ink); font-size: var(--fs-sm); font-weight:500; }
+
+/* 行业经验 */
+.exp-item {
+  position:relative; padding:16px 16px 16px 20px;
+  border-left:3px solid var(--accent);
+  margin-bottom:12px; border-radius:0 var(--r-sm) var(--r-sm) 0;
+  background: rgba(74,66,56,0.03);
+  transition: transform var(--dur) var(--ease), background var(--dur);
+}
+.exp-item:hover { transform: translateX(4px); background: rgba(74,66,56,0.05); }
+.exp-item .t { font-weight:600; font-size: var(--fs-sm); margin-bottom:4px; }
+.exp-item .d { color: var(--ink-3); font-size: var(--fs-sm); }
+
+
+/* 标签云 */
+.tag-cloud { display:flex; flex-wrap:wrap; gap:8px; }
+.tag {
+  font-size: var(--fs-xs); padding:7px 16px; border-radius:3px;
+  border:1px solid var(--line); color: var(--ink-2);
+  background: rgba(74,66,56,0.03);
+  letter-spacing:0.02em; line-height:1.4;
+  transition: all var(--dur) var(--ease); cursor:default;
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.tag.gold { border-color: rgba(185,118,10,0.5); color:#8a5a0a; }
+.tag.green { border-color: rgba(31,122,82,0.5); color:#176a45; }
+
+.cert-group { margin-bottom: var(--sp-4); }
+.cert-group:last-child { margin-bottom:0; }
+.cert-group .g-title {
+  font-size: var(--fs-xs); font-weight:700; letter-spacing:0.12em;
+  color: var(--accent); margin-bottom:10px;
+  display:flex; align-items:center; gap:8px;
+}
+.cert-group .g-title::after { content:""; flex:1; height:1px; background: var(--line); }
+
+/* 联系 */
+.contact {
+  margin-top: var(--sp-6); padding: var(--sp-5);
+  border:1px solid var(--line-strong); border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--paper-2), #ece5d6);
+  display:flex; flex-wrap:wrap; gap:var(--sp-4);
+  align-items:center; justify-content:space-between;
+  position:relative; overflow:hidden;
+}
+.contact::before { content:""; position:absolute; top:-40%; right:-8%; width:260px; height:260px; border-radius:50%; background: radial-gradient(circle, rgba(185,118,10,0.08), transparent 70%); }
+.contact .c-item { display:flex; align-items:center; gap:10px; font-size:var(--fs-sm); color:var(--ink-2); }
+.contact .c-item .ic { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--accent-soft); color:var(--accent); font-size:1.1rem; }
+.contact .c-item a { color:var(--ink); text-decoration:none; }
+.contact .c-item a:hover { color:var(--accent); }
+
+/* ============================================================
+   入场动画 —— 描边书写式（clip-path 从左揭示，非模板上浮）
+   ============================================================ */
+.reveal { opacity:0; clip-path: inset(0 100% 0 0); }
+.reveal.in {
+  opacity:1; clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-lg) var(--ease-io), opacity var(--dur) var(--ease-io);
+}
+.reveal.d1 { transition-delay:80ms; }
+.reveal.d2 { transition-delay:180ms; }
+.reveal.d3 { transition-delay:280ms; }
+.reveal.d4 { transition-delay:380ms; }
+
+/* ============================================================
+   工具图容器（各板块的主题图）
+   ============================================================ */
+.tool-fig {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--sp-4);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.tool-fig svg { width: 100%; height: auto; display: block; }
+.tool-fig .fig-caption {
+  position: absolute; bottom: 10px; right: 14px;
+  font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 0.14em; color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* 可交互单元 —— 高亮态 */
+.hit {
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease), filter var(--dur) var(--ease);
+}
+.hit:hover { opacity: 0.9; }
+.hit.hl { opacity: 1; filter: drop-shadow(0 0 6px rgba(185,118,10,0.55)); }
+
+
+/* ============================================================
+   甘特图（行业经验）
+   ============================================================ */
+#industryTimeline .gantt-row {
+  display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:6px 12px;
+  width:100%; min-height:48px; margin:0; padding:12px 0; appearance:none;
+  border:0; border-bottom:1px solid var(--line); font:inherit; text-align:left;
+  color:var(--ink); background:transparent; cursor:pointer;
+}
+#industryTimeline .industry-date {justify-self:end; text-align:right; font:500 .85rem/1.5 var(--font-mono); font-variant-numeric:tabular-nums}
+#industryTimeline .industry-track {grid-column:1/-1; position:relative; height:12px; background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0 / var(--month-step) 100% repeat-x,var(--paper-2)}
+#industryTimeline .g-bar {position:absolute; inset-block:2px; background:var(--pass)}
+#industryTimeline .gantt-row[aria-pressed='true'] {background:linear-gradient(90deg,#e6eee3,transparent); box-shadow:none}
+#industryTimeline .gantt-row[aria-pressed='true'] .g-bar {background:linear-gradient(90deg,var(--pass) 65%,#a46c48)}
+#industryTimeline .gantt-row:focus-visible {outline:2px solid #915530; outline-offset:2px}
+#industryTimeline .industry-axis {position:relative; height:1.8rem; border-bottom:1px solid var(--line)}
+#industryTimeline .industry-tick {position:absolute; bottom:0; height:5px; border-left:1px solid var(--ink-2)}
+#industryTimeline .industry-tick span {position:absolute; bottom:6px; font:.78rem/1 var(--font-mono); color:var(--ink-2); transform:translateX(-50%)}
+#industryTimeline .industry-tick:first-child span {transform:none}
+#industryTimeline .industry-tick:last-child span {transform:translateX(-100%)}
+#industryTimeline .gantt-detail {color:var(--ink); min-height:3em}
+
+
+/* ============================================================
+   矩阵图（认证经验）
+   ============================================================ */
+.matrix-cell { cursor: pointer; transition: filter var(--dur) var(--ease), opacity var(--dur); }
+.matrix-cell:hover { filter: drop-shadow(0 0 7px rgba(185,118,10,0.5)); }
+.matrix-cell.dim { opacity: 0.28; }
+
+/* ============================================================
+   雷达图（个人技能）
+   ============================================================ */
+.radar-vertex { cursor: pointer; }
+.radar-vertex:hover { filter: drop-shadow(0 0 7px rgba(185,118,10,0.55)); }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns:1fr; gap:var(--sp-4); }
+  .chart-box { order:-1; min-height:220px; }
+  .grid-2 { grid-template-columns:1fr; }
+  .kpi-strip { grid-template-columns:repeat(2,1fr); }
+  .duo-grid { grid-template-columns:1fr !important; gap:var(--sp-3) !important; }
+  .duo-grid .tool-fig { order:-1; }
+  .gantt-axis { padding-left:0 !important; }
+  .gantt-row .g-label { width:70px; font-size:0.88rem; }
+}
+@media (max-width: 480px) {
+  .kpi-strip { grid-template-columns:1fr 1fr; gap:10px; }
+  .kpi { padding: var(--sp-3); }
+  .titleblock .tb-live { display:none; }
+  .contact { flex-direction:column; align-items:flex-start; }
+  .gantt-row .g-label { width:60px; font-size:0.8rem; }
+  .section-head .mono { display:none; }
+}
+
+/* ============================================================
+   降级
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;
+  }
+  .reveal { opacity:1; clip-path:none; }
+  html { scroll-behavior:auto; }
+}
+/* 检验手册：正文用纸，数据用墨，铜色只作校准标记。 */
+:root {
+  --paper:#fcfcf7; --paper-2:#edf2ea; --ink:#173c32; --ink-2:#334c43; --ink-3:#50645a;
+  --accent:#875034; --accent-btn:#194c3d; --accent-ink:#fcfcf7; --accent-soft:#f2e8dd;
+  --pass:#245940; --pass-soft:#e4ede4; --line:#c6d1c6; --line-strong:#839a8c;
+  --screen:#103c32; --phosphor:#ddf3d9; --trace:#f1bb8e; --grid-ink:rgba(35,77,59,.075);
+  --font-display:'Songti SC','STSong','SimSun','Noto Serif CJK SC',serif;
+  --font-body:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --font-mono:Consolas,'SFMono-Regular','Liberation Mono',var(--font-body);
+  --fs-hero:clamp(3.25rem,5.8vw,5.7rem); --fs-h1:clamp(2rem,3.5vw,3rem);
+  --fs-body:1.18rem; --fs-sm:1.075rem; --fs-xs:1rem;
+  --r-sm:0px; --r-md:0px; --r-lg:0px;
+}
+body {overflow-x:visible; font-size:var(--fs-body); line-height:1.75}
+.paper-grain {background:none}
+.paper-grain::after,.limit-line {display:none}
+.noise {opacity:.017}
+.wrap {max-width:1344px; padding-inline:clamp(16px,4.6vw,72px); counter-reset:sheet}
+.reveal,.reveal.in {opacity:1; clip-path:none; transition:none}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+.scroll-cursor {background:var(--accent); box-shadow:none}
+.titleblock {border-bottom:3px double var(--ink); padding-block:20px 12px; gap:8px 20px}
+.titleblock .tb-no {color:var(--ink); letter-spacing:.05em}
+.titleblock .tb-live .dot {animation:none; box-shadow:none}
+.hero {grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); gap:clamp(28px,5vw,84px); padding-block:clamp(36px,5vw,76px)}
+.hero-eyebrow {letter-spacing:.09em; font-size:.93rem}
+.hero h1 {font-weight:700; line-height:1.14; margin-bottom:24px}
+.hero h1 .name-stroke {font-size:1.12em; color:var(--ink); -webkit-text-stroke:0}
+.hero h1 .accent {background:none; color:var(--ink); -webkit-text-fill-color:currentColor}
+.role-line {gap:6px 10px}
+.role-tag,.tag {font-family:var(--font-body); border-radius:0; color:var(--ink-2); border:1px solid var(--line); background:transparent; padding:5px 10px; letter-spacing:.015em}
+.role-tag.hl,.tag.green {border-color:var(--line-strong); color:var(--pass); background:var(--pass-soft)}
+.tag.gold {color:var(--accent); border-color:#bc9a80; background:transparent}
+.tag:hover {transform:none}
+:is(button,a,[role="button"]):is(.tag,.role-tag) {min-height:44px; cursor:pointer; font-size:var(--fs-sm); text-decoration:none}
+:is(button,a,[role="button"]):is(.tag,.role-tag):is(:hover,[aria-pressed="true"]) {background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.tagline {max-width:36em; margin-bottom:26px}
+.btn-primary,.btn-primary:hover {box-shadow:none; border:1px solid var(--accent-btn)}
+.btn-ghost {border-color:var(--line-strong)}
+
+/* 刻度只印在仪器边缘，不穿过读数。 */
+.chart-box {display:grid; grid-template-columns:minmax(0,1fr); align-content:center; min-height:0; padding:14px clamp(12px,2vw,28px); color:var(--phosphor); border:5px double var(--paper-2); outline:1px solid var(--screen);
+  background:linear-gradient(#bad4b916 1px,transparent 1px) 0 0/24px 24px,
+             linear-gradient(90deg,#bad4b916 1px,transparent 1px) 0 0/24px 24px,var(--screen)}
+.chart-box::before,.chart-box::after {position:relative; z-index:1; pointer-events:none; font:600 .8rem/1.5 var(--font-mono); letter-spacing:.12em; color:var(--phosphor)}
+.chart-box::before {content:'FIG. 00   /   过程控制'; padding-bottom:10px; border-bottom:1px solid #90af9c}
+.chart-box::after {content:'SPC   /   CONTROL CHART'; padding-top:13px; text-align:right; background:repeating-linear-gradient(90deg,#8bad98 0 1px,transparent 1px 9px) top left/100% 5px no-repeat}
+.chart-box svg {display:block; width:100%; max-width:490px; justify-self:center; margin-block:-5%}
+#ctrlChart > line {stroke:#9abaac; stroke-width:1.25}
+#ctrlPath {stroke:var(--trace); stroke-width:3}
+#ctrlDots circle {fill:var(--trace); stroke:var(--screen); stroke-width:1.4}
+#centerBadge {transform:translateY(-48px)}
+#centerBadge circle {r:36px; fill:var(--screen); stroke:#a5c6ae}
+#ctrlChart text {font:600 16px var(--font-mono); fill:var(--phosphor)}
+#centerBadge text:last-child {font:600 15px var(--font-body)}
+
+.kpi-strip {gap:0; margin:0; border-block:1px solid var(--ink)}
+.kpi,.kpi:hover {border:0; border-radius:0; border-inline-start:1px solid var(--line); background:none; overflow:visible; transform:none; padding:20px clamp(12px,2vw,30px)}
+.kpi:first-child {border-inline-start:0}
+.section-head {counter-increment:sheet; align-items:center; gap:clamp(8px,1.6vw,22px); margin:clamp(52px,7vw,96px) 0 24px; padding:14px 0; border-top:2px solid var(--ink); border-bottom:1px solid var(--line)}
+.section-head .idx {align-self:start; font-weight:700; line-height:1.25}
+.section-head .rule {background:none}
+.section-head .mono {font-size:.85rem !important}
+.section-head::after {content:'FOLIO ' counter(sheet,decimal-leading-zero); color:var(--accent); font:600 .78rem/1.4 var(--font-mono); letter-spacing:.1em; white-space:nowrap; border-left:1px solid var(--line); padding-left:12px}
+.panel,.panel:hover {min-width:0; border:0; background:none; border-radius:0; box-shadow:none; padding:0}
+.panel::before,.contact::before {content:none}
+.tool-fig {display:block; min-width:0; max-width:100%; margin:0; padding:8px; overflow:visible; border-block:1px solid var(--line-strong);
+  background:linear-gradient(var(--grid-ink) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid-ink) 1px,transparent 1px) 0 0/22px 22px,var(--paper)}
+.tool-fig svg {margin-inline:auto}
+.tool-fig .fig-caption {display:block; position:static; padding:6px 4px 2px; text-align:left; color:var(--ink-3); font-size:.8rem; letter-spacing:.1em}
+.tool-fig svg text {font-family:var(--font-body); fill:var(--ink)}
+.tool-fig svg [font-size="9"] {font-size:11.5px}
+.tool-fig svg [stroke="#b9760a"] {stroke:var(--accent)}
+.tool-fig svg [stroke="#2f9d6e"] {stroke:var(--pass)}
+.tool-fig svg [fill^="rgba(185,118,10"] {fill:#f1e8dc}
+.tool-fig svg [fill^="rgba(31,122,82"] {fill:#e2ece3}
+.tool-fig:has(#matrixSvg) {overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:var(--line-strong) var(--paper-2)}
+#matrixSvg {min-width:660px}
+#radarGrid :is(line,polygon) {stroke:var(--line-strong)}
+#matrixSvg .matrix-cell rect {rx:1px}
+#matrixSvg > text[x="290"] {transform:translateX(55px)}
+#matrixSvg > text[x="430"] {transform:translateX(65px)}
+
+/* 甘特图用同一把时间标尺，循环图让位于业绩数字。 */
+.gantt-detail,#radarDetail,.matrix-detail {padding:12px 0; text-align:left !important}
+#matrixSvg {max-width:860px}
+#skillRadar {max-width:420px}
+#radarShape {fill:#2a624a24; stroke:var(--pass)}
+#radarVerts circle {fill:var(--accent); stroke:var(--paper); stroke-width:1.5}
+.cert-group .g-title {color:var(--ink); font-size:var(--fs-sm)}
+.contact {overflow:visible; gap:14px 28px; padding:20px 0; border:0; border-block:3px double var(--ink); background:none}
+.contact .c-item {min-width:0; overflow-wrap:anywhere}
+.contact .c-item .ic {background:none}
+
+@media (min-width:901px) {
+  .panel:has(.gantt-row) {margin-inline-start:clamp(48px,12vw,170px)}
+  .panel:has(#matrixSvg) {margin-inline:clamp(16px,4vw,70px)}
+  .duo-grid:has(#skillRadar) {grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) !important; gap:clamp(26px,4vw,60px) !important}
+  .duo-grid:has(#skillRadar) .tool-fig {grid-column:2; grid-row:1}
+  .duo-grid:has(#skillRadar) .tool-fig + div {grid-column:1; grid-row:1}
+}
+@media (max-width:900px) {
+  .hero {grid-template-columns:minmax(0,1fr); gap:28px}
+  .chart-box {order:0; width:100%; max-width:620px; justify-self:end}
+  .duo-grid > * {min-width:0}
+  .tool-fig:has(#skillRadar) {width:min(100%,460px); justify-self:center}
+  .gantt-row .g-label {width:4.8em; font-size:1rem}
+  .gantt-axis {padding-left:calc(4.8rem + 12px) !important; gap:2px !important}
+  .kpi:nth-child(3) {border-inline-start:0}
+  .kpi:nth-child(n+3) {border-top:1px solid var(--line)}
+}
+@media (max-width:480px) {
+  .chart-box {padding-inline:8px}
+  #ctrlChart text {font-size:19px}
+  #centerBadge text:last-child {font-size:18px}
+  #centerBadge circle {r:42px}
+  .hero h1 {margin-bottom:18px}
+  .role-line,.hero-actions {gap:8px}
+  .btn {padding-inline:15px}
+  .section-head::after {font-size:.74rem}
+  .gantt-axis {font-size:.74rem !important}
+}
+/* 选中后的墨色留在纸面，短暂的线纹随动作消褪。 */
+#radarVerts .radar-hit {fill:transparent;stroke:none;pointer-events:all}
+.dossier,#achievements {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.archive-map,.rate-plate {min-width:0;border-block:1px solid var(--line-strong);background:var(--paper)}
+.archive-map {padding:18px clamp(6px,2vw,26px);background:radial-gradient(var(--line) .8px,transparent 1px) 0 0/12px 12px,var(--paper)}
+.archive-root {width:max-content;margin:auto;padding:8px 26px;text-align:center;background:var(--ink);color:var(--paper);font:700 1.3rem/1.4 var(--font-display);border:3px double var(--line)}
+.archive-map small {display:block;font:500 .84rem/1.4 var(--font-body)}
+.archive-branches {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;padding-top:20px;grid-auto-rows:60px}
+.archive-bus {position:absolute;top:0;left:calc(50% - 20px);width:40px;height:304px;pointer-events:none;fill:none;stroke:var(--line-strong);stroke-width:1.5}
+.lit-route {stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 1px 2px #87503460)}
+.archive-branches button,.rate-row {appearance:none;cursor:pointer;touch-action:manipulation;color:var(--ink);font:600 1.05rem/1.4 var(--font-body)}
+.archive-branches button {border:1px solid var(--line-strong);background:var(--paper);position:relative}
+.archive-branches button small {color:var(--ink-2)}
+.archive-branches button:hover,.rate-row:hover {background:var(--paper-2)}
+.archive-branches button[aria-pressed=true] {border-color:var(--accent);background:var(--screen);color:var(--paper);box-shadow:inset 0 0 0 2px var(--trace),0 3px 12px #173c3226}
+.archive-branches button[aria-pressed=true] small {color:var(--phosphor)}
+.archive-file,.result-record {border-inline-start:3px solid var(--accent);padding-inline-start:20px}
+.archive-file small,.result-record dt {font:600 .92rem/1.5 var(--font-mono);color:var(--accent);letter-spacing:.06em}
+.archive-file h3,.result-record b {display:block;margin:6px 0;color:var(--ink);font:700 clamp(1.5rem,3vw,2.15rem)/1.35 var(--font-display)}
+.archive-file p,.result-record dd,.rate-detail {font-size:var(--fs-sm)}
+.rate-plate {--inset:22px;padding-top:10px}
+.rate-scale {margin-inline:var(--inset);height:32px;position:relative;font:600 .8rem/1.6 var(--font-mono);color:var(--ink-3)}
+.rate-scale span {position:absolute;transform:translateX(-50%);top:3px}
+.rate-scale span:nth-child(2){left:25%}.rate-scale span:nth-child(3){left:50%}.rate-scale span:nth-child(4){left:75%}.rate-scale span:last-child{left:100%}
+.rate-row {width:100%;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;text-align:left;padding:8px var(--inset) 4px;background:transparent;border:0;border-top:1px solid var(--line)}
+.rate-row strong {font:700 1.25rem/1.4 var(--font-mono)}
+.rate-row svg {grid-column:1/-1;width:100%;height:24px;overflow:visible;background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 25%) left center/100% 8px no-repeat}
+.rate-row line {stroke:var(--line-strong)}.rate-row circle {fill:var(--pass);stroke:var(--paper);stroke-width:2px}
+.rate-row[aria-pressed=true] {background:var(--pass-soft);box-shadow:inset 3px 0 var(--accent)}
+.rate-row[aria-pressed=true] circle {r:7px;stroke:var(--accent);fill:var(--paper);stroke-width:3px;filter:drop-shadow(0 1px 3px #87503466)}
+.rate-row[aria-pressed=true] strong {color:var(--accent)}
+.rate-detail {padding:10px var(--inset);border-top:1px solid var(--line);color:var(--ink-2)}
+.result-record div + div {margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:760px){.dossier,#achievements{grid-template-columns:minmax(0,1fr);gap:16px}.archive-file{min-height:7em}.rate-row{min-height:64px}.result-record{margin-block:8px}}
+.ink-seal{position:fixed;z-index:55;width:108px;height:108px;pointer-events:none;transform:translate(-50%,-50%);opacity:0;overflow:visible}
+.entry{cursor:pointer;-webkit-tap-highlight-color:transparent}.entry:focus-visible{outline:3px solid #99552d;outline-offset:3px}
+:is(.tag,.role-tag).entry{display:inline-flex;align-items:center;min-height:44px;position:relative;overflow:hidden;transition:color .18s,background-color .18s}
+:is(.tag,.role-tag).entry::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 28%,#fff7d35c 48%,transparent 65%);transform:translateX(-145%)}
+:is(.tag,.role-tag).entry[aria-pressed='true']::after{animation:foil .72s ease-out both}@keyframes foil{to{transform:translateX(145%)}}
+.entry[aria-pressed='true']:is(.kpi,.gantt-row){background:linear-gradient(100deg,#e0ebdd,transparent 88%);box-shadow:inset 3px 0 var(--pass)}
+svg .entry[aria-pressed='true']>:is(rect,path,ellipse,polygon){stroke:#8c4f2b;stroke-width:3;filter:drop-shadow(1px 2px 2px #61452632)}
+.plate-note,.keyword-note{display:block;font:500 1rem/1.65 var(--font-body);color:var(--ink);padding:10px 12px;background:#e9efe5;border-left:3px solid var(--accent);margin-top:12px}
+.reading-layer{pointer-events:none}.chart-box input{display:block;width:100%;height:44px;accent-color:#e9bd8d;cursor:ew-resize}.sample-note{color:#f0eddf;font:500 1rem/1.6 var(--font-body);padding-bottom:8px}
+@media(prefers-reduced-motion:reduce){.ink-seal,.entry::after{display:none}}
+</style>
+</head>
+<body>
+
+<!-- 纸张氛围 -->
+<div class="paper-grain" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- 贯穿全页的控制限 -->
+<div class="limit-line limit-ucl" aria-hidden="true"><span class="lim-tag">UCL</span></div>
+<div class="limit-line limit-cl" aria-hidden="true"><span class="lim-tag">CL · 目标</span></div>
+<div class="limit-line limit-lcl" aria-hidden="true"><span class="lim-tag">LCL</span></div>
+
+<!-- 滚动游标 -->
+<div class="scroll-cursor" id="scrollCursor" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- 图号栏 -->
+  <div class="titleblock reveal in" aria-hidden="true">
+    <span class="tb-no">文件编号 QC-2026-01 版本号 A-0 文件名称：个人履历</span>
+    <span></span>
+    <span class="tb-live"><span class="dot"></span>受控状态  <span style="display:inline-block;flex:none;white-space:nowrap;color:#a52624;border:3px double currentColor;border-radius:2px;padding:.12em .24em .12em .32em;font:900 1.3rem/1.12 'Songti SC','SimSun',serif;letter-spacing:.08em;transform:rotate(-5deg)">受控文件</span> </span>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-eyebrow reveal in d1">Quality Control</span>
+      <h1 class="reveal in d1"><span class="name-stroke">刘先生</span><br><span class="accent">体系工程</span>师</h1>
+      <div class="role-line reveal in d2">
+        <span class="role-tag hl">体系工程师</span>
+        <span class="role-tag">企业首席质量官</span>
+        <span class="role-tag">注册体系审核员</span>
+        <span class="role-tag">AI 应用工程师</span>
+      </div>
+      <p class="tagline reveal in d3">
+        药学专业 · 理学学士 · <strong>7 年质量管理</strong>经验，聚焦医药 / 化工 / 家具 / 汽车 多行业
+        体系搭建与合规管理。期望城市 <strong>深圳/珠海</strong>
+      </p>
+      <div class="hero-actions reveal in d4">
+        <a class="btn btn-primary" href="mailto:2461480547@qq.com">联系我</a>
+        <a class="btn btn-ghost" href="#certifications">查看体系经验 ↓</a>
+      </div>
+    </div>
+
+    <!-- 控制图 SVG：描边曲线 + 数据点落点 -->
+    <div class="chart-box reveal in d2" aria-hidden="true">
+      <svg viewBox="0 0 400 400" id="ctrlChart" role="img" aria-label="质量控制图">
+        <!-- 控制限 -->
+        <line id="uclLine" x1="40" y1="120" x2="370" y2="120" stroke="rgba(74,66,56,0.22)" stroke-dasharray="5 5"/>
+        <line x1="40" y1="200" x2="370" y2="200" stroke="rgba(185,118,10,0.35)" stroke-dasharray="5 5"/>
+        <line id="lclLine" x1="40" y1="280" x2="370" y2="280" stroke="rgba(74,66,56,0.22)" stroke-dasharray="5 5"/>
+        <!-- 曲线路径（描边动画） -->
+        <path id="ctrlPath" d="" fill="none" stroke="#b9760a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- 数据点 -->
+        <g id="ctrlDots"></g>
+        <!-- 中心徽标 -->
+        <g id="centerBadge"></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- KPI 读数 -->
+  <section class="kpi-strip" aria-label="关键指标">
+    <div class="kpi reveal"><div class="kpi-num"><span class="num" data-count="7">0</span><span class="unit">年</span></div><div class="kpi-label">工作经验</div></div>
+    <div class="kpi reveal d1"><div class="kpi-num"><span class="num" data-count="100">0</span><span class="unit">%</span></div><div class="kpi-label">审核通过率</div></div>
+    <div class="kpi reveal d2"><div class="kpi-num"><span class="num" data-count="15">0</span><span class="unit">万</span></div><div class="kpi-label">年降本</div></div>
+    <div class="kpi reveal d3"><div class="kpi-num"><span class="num" data-count="30">0</span><span class="unit">+</span></div><div class="kpi-label">认证体系覆盖</div></div>
+  </section>
+
+  <div class="section-head reveal"><span class="idx">01</span><h2>个人档案</h2><span class="rule"></span><span class="mono">档案关系图</span></div>
+  <div class="panel reveal dossier">
+    <div class="archive-map" role="group" aria-label="工程师档案关系图">
+      <div class="archive-root">体系工程师<small>多体系管理</small></div>
+      <div class="archive-branches">
+        <svg class="archive-bus" viewBox="0 0 40 304" aria-hidden="true"><path d="M20 0V278 M0 50H40 M0 126H40 M0 202H40 M0 278H40"/><path class="lit-route" d="M20 0V50H0"/></svg>
+        <button type="button" data-info="沈阳药科大学 · 药学专业 · 理学学士" aria-pressed="true">学历<small>理学学士</small></button>
+        <button type="button" data-info="中国深圳 · 27 岁 · 男">所在地<small>中国深圳</small></button>
+        <button type="button" data-info="QMS / EMS / OHMS / FSMS 注册审核员 · 企业首席质量官 · 高级人工智能训练师">专业资质<small>注册审核员</small></button>
+        <button type="button" data-info="多体系整合 · 体系从 0 到 1 搭建 · 管理评审">工作方法<small>多体系整合</small></button>
+        <button type="button" data-info="AIGC 大模型应用 · Python 编程 · Agent 智能体搭建">技术工具<small>Python / AIGC</small></button>
+        <button type="button" data-info="医药、化工、家具、汽车行业的体系搭建与合规管理">行业经验<small>跨行业体系管理</small></button>
+        <button type="button" data-info="体系合规 · 认证落地 · 持续改进">工作产出<small>体系合规</small></button>
+        <button type="button" data-info="审核通过率 100%；2024 年认证认可检验检测综合成本较上年降低 15 万元。">业绩记录<small>审核与降本</small></button>
+      </div>
+    </div>
+    <div class="archive-file" aria-live="polite" aria-atomic="true"><small>档案摘录</small><h3>学历</h3><p>沈阳药科大学 · 药学专业 · 理学学士</p></div>
+  </div>
+
+  <!-- 02 行业经验 · 甘特图 Gantt -->
+  <div class="section-head reveal"><span class="idx">02</span><h2>行业经验</h2><span class="rule"></span><span class="mono" style="font-size:0.7rem;color:var(--ink-3);letter-spacing:0.1em;">甘特图 · Gantt</span></div>
+  <div class="panel reveal" id="industryTimeline">
+    <div class="industry-axis" aria-hidden="true"></div>
+    <div class="industry-rows"></div>
+    <div class="gantt-detail" id="ganttDetail" aria-live="polite" aria-atomic="true">点选行业，查看工作内容。</div>
+  </div>
+
+  <div class="section-head reveal"><span class="idx">03</span><h2>工作业绩</h2><span class="rule"></span><span class="mono">比率点图</span></div>
+  <div class="panel reveal" id="achievements">
+    <div class="rate-plate" role="group" aria-label="业绩点图，横轴从 0 到 100%">
+      <div class="rate-scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <button type="button" class="rate-row" data-scope="客户方 / 监管部门 / 第三方审核通过率" aria-pressed="true"><span>外部审核通过率</span><strong>100%</strong><svg aria-hidden="true"><line x2="100%" y1="12" y2="12"/><circle cx="100%" cy="12" r="5"/></svg></button>
+      <button type="button" class="rate-row" data-scope="全年证书新增 / 扩项 / 变更完成率"><span>证书工作完成率</span><strong>95%</strong><svg aria-hidden="true"><line x2="100%" y1="12" y2="12"/><circle cx="95%" cy="12" r="5"/></svg></button>
+      <button type="button" class="rate-row" data-scope="客方 / 监管方 / 第三方改进项完成率"><span>外部改进项完成率</span><strong>100%</strong><svg aria-hidden="true"><line x2="100%" y1="12" y2="12"/><circle cx="100%" cy="12" r="5"/></svg></button>
+      <button type="button" class="rate-row" data-scope="全年内部体系纠正与改进项完成率"><span>内部纠正与改进项完成率</span><strong>85%</strong><svg aria-hidden="true"><line x2="100%" y1="12" y2="12"/><circle cx="85%" cy="12" r="5"/></svg></button>
+      <p class="rate-detail" aria-live="polite">客户方 / 监管部门 / 第三方审核通过率：100%</p>
+    </div>
+    <dl class="result-record"><div><dt>综合成本 · 2024</dt><dd><b>较上年降低 15 万元</b>认证认可检验检测综合成本</dd></div><div><dt>认证结果</dt><dd><b>一次性通过</b>体系 / AA 客户 / 清真犹太产品认证</dd></div></dl>
+  </div>
+
+  <!-- 04 认证经验 · 矩阵图 Matrix -->
+  <div class="section-head reveal" id="certifications"><span class="idx">04</span><h2>认证经验</h2><span class="rule"></span><span class="mono" style="font-size:0.7rem;color:var(--ink-3);letter-spacing:0.1em;">矩阵图 · Matrix</span></div>
+  <div class="panel reveal">
+    <div class="tool-fig">
+      <svg viewBox="0 0 560 320" id="matrixSvg" role="img" aria-label="认证矩阵图">
+        <!-- 列标题（认证类别） -->
+        <text x="150" y="30" text-anchor="middle" font-size="12" fill="#8a5a0a" font-family="Noto Sans SC" font-weight="700">体系认证</text>
+        <text x="290" y="30" text-anchor="middle" font-size="12" fill="#8a5a0a" font-family="Noto Sans SC" font-weight="700">产品认证</text>
+        <text x="430" y="30" text-anchor="middle" font-size="12" fill="#8a5a0a" font-family="Noto Sans SC" font-weight="700">服务 / 资质</text>
+        <!-- 行标题（成熟度） -->
+        <text x="30" y="100" text-anchor="middle" font-size="11" fill="#176a45" font-family="Noto Sans SC" font-weight="700">主导</text>
+        <text x="30" y="185" text-anchor="middle" font-size="11" fill="#176a45" font-family="Noto Sans SC" font-weight="700">推行</text>
+        <text x="30" y="270" text-anchor="middle" font-size="11" fill="#176a45" font-family="Noto Sans SC" font-weight="700">完成</text>
+
+        <!-- 矩阵单元（可交互） -->
+        <g class="matrix-cell" data-cell="sys-lead">
+          <rect x="55" y="58" width="190" height="58" rx="6" fill="rgba(31,122,82,0.12)" stroke="#2f9d6e" stroke-width="1.5"/>
+          <text x="150" y="82" text-anchor="middle" font-size="12" fill="#176a45" font-family="Noto Sans SC">ISO9001/14001/45001</text>
+          <text x="150" y="100" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">IATF16949 · BRCGS</text>
+        </g>
+        <g class="matrix-cell" data-cell="sys-run">
+          <rect x="55" y="143" width="190" height="58" rx="6" fill="rgba(31,122,82,0.08)" stroke="#2f9d6e" stroke-width="1.2"/>
+          <text x="150" y="167" text-anchor="middle" font-size="12" fill="#176a45" font-family="Noto Sans SC">ISO50001/17025</text>
+          <text x="150" y="185" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">ISO22000 · HACCP · FSC</text>
+        </g>
+        <g class="matrix-cell" data-cell="sys-join">
+          <rect x="55" y="228" width="190" height="58" rx="6" fill="rgba(31,122,82,0.05)" stroke="#2f9d6e" stroke-width="1"/>
+          <text x="150" y="252" text-anchor="middle" font-size="12" fill="#176a45" font-family="Noto Sans SC">绿色工厂 / 供应链</text>
+          <text x="150" y="270" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">社会责任</text>
+        </g>
+
+        <g class="matrix-cell" data-cell="prod-lead">
+          <rect x="255" y="58" width="180" height="58" rx="6" fill="rgba(185,118,10,0.12)" stroke="#b9760a" stroke-width="1.5"/>
+          <text x="345" y="82" text-anchor="middle" font-size="12" fill="#8a5a0a" font-family="Noto Sans SC">UL · 有害物质</text>
+          <text x="345" y="100" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">环境标志 · 绿色产品</text>
+        </g>
+        <g class="matrix-cell" data-cell="prod-run">
+          <rect x="255" y="143" width="180" height="58" rx="6" fill="rgba(185,118,10,0.08)" stroke="#b9760a" stroke-width="1.2"/>
+          <text x="345" y="167" text-anchor="middle" font-size="12" fill="#8a5a0a" font-family="Noto Sans SC">碳中和 · 碳足迹</text>
+          <text x="345" y="185" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">生态产品</text>
+        </g>
+        <g class="matrix-cell" data-cell="prod-join">
+          <rect x="255" y="228" width="180" height="58" rx="6" fill="rgba(185,118,10,0.05)" stroke="#b9760a" stroke-width="1"/>
+          <text x="345" y="252" text-anchor="middle" font-size="12" fill="#8a5a0a" font-family="Noto Sans SC">Halal 清真 · Kosher 犹太</text>
+          <text x="345" y="270" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">国际标准产品标志</text>
+        </g>
+
+        <g class="matrix-cell" data-cell="svc-lead">
+          <rect x="445" y="58" width="100" height="58" rx="6" fill="rgba(74,66,56,0.16)" stroke="#8a8174" stroke-width="1.5"/>
+          <text x="495" y="82" text-anchor="middle" font-size="11" fill="#4a4238" font-family="Noto Sans SC">售后服务</text>
+          <text x="495" y="100" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">满意度</text>
+        </g>
+        <g class="matrix-cell" data-cell="svc-run">
+          <rect x="445" y="143" width="100" height="58" rx="6" fill="rgba(74,66,56,0.10)" stroke="#8a8174" stroke-width="1"/>
+          <text x="495" y="167" text-anchor="middle" font-size="11" fill="#4a4238" font-family="Noto Sans SC">售后完善</text>
+          <text x="495" y="185" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">程度</text>
+        </g>
+        <g class="matrix-cell" data-cell="svc-join">
+          <rect x="445" y="228" width="100" height="58" rx="6" fill="rgba(74,66,56,0.07)" stroke="#8a8174" stroke-width="1"/>
+          <text x="495" y="252" text-anchor="middle" font-size="10" fill="#4a4238" font-family="Noto Sans SC">食品经营</text>
+          <text x="495" y="270" text-anchor="middle" font-size="9" fill="#6b6255" font-family="Noto Sans SC">医疗器械Ⅰ/Ⅱ</text>
+        </g>
+      </svg>
+      <span class="fig-caption">MATRIX · 类别 × 成熟度</span>
+    </div>
+    <div class="matrix-detail" id="matrixDetail" style="text-align:center; font-size:var(--fs-sm); color:var(--ink-2); border-top:1px solid var(--line); padding-top:14px;">悬停矩阵单元，高亮对应认证组合</div>
+  </div>
+
+  <!-- 05 个人技能 · 雷达图 Radar -->
+  <div class="section-head reveal"><span class="idx">05</span><h2>个人技能</h2><span class="rule"></span><span class="mono" style="font-size:0.7rem;color:var(--ink-3);letter-spacing:0.1em;">雷达图 · Radar</span></div>
+  <div class="panel reveal">
+    <div class="duo-grid" style="display:grid; grid-template-columns:1fr 1.4fr; gap:var(--sp-4); align-items:center;">
+      <div class="tool-fig" style="margin-bottom:0;">
+        <svg viewBox="0 0 340 340" id="skillRadar" role="img" aria-label="个人技能雷达图">
+          <g id="radarGrid"></g>
+          <polygon id="radarShape" points="" fill="rgba(185,118,10,0.10)" stroke="#b9760a" stroke-width="2" stroke-linejoin="round"/>
+          <g id="radarVerts"></g>
+        </svg>
+        <span class="fig-caption">RADAR · 能力维度</span>
+      </div>
+      <div>
+        <div class="cert-group">
+          <div class="g-title">质量管理工具</div>
+          <div class="tag-cloud">
+            <span class="tag">APQP</span><span class="tag">MSA</span><span class="tag">FMEA</span>
+            <span class="tag">SPC</span><span class="tag">IATF16949</span><span class="tag">PDCA</span>
+            <span class="tag">CAPA</span><span class="tag">8D 报告</span><span class="tag">AQL 抽样</span>
+          </div>
+        </div>
+        <div class="cert-group">
+          <div class="g-title">技术技能</div>
+          <div class="tag-cloud">
+            <span class="tag gold">Python 编程</span><span class="tag gold">AIGC 大模型应用</span><span class="tag gold">Agent 智能体搭建</span>
+            <span class="tag gold">RNN 循环网络</span><span class="tag gold">深度神经网络</span>
+          </div>
+        </div>
+        <div class="cert-group">
+          <div class="g-title">个人资质</div>
+          <div class="tag-cloud">
+            <span class="tag green">ISO9001 内审员</span><span class="tag green">ISO14001 内审员</span>
+            <span class="tag green">ISO45001 内审员</span><span class="tag green">ISO50001 内审员</span>
+            <span class="tag green">BRCGS 内审员</span><span class="tag green">QMS 注册审核员</span>
+            <span class="tag green">EMS 注册审核员</span><span class="tag green">OHMS 注册审核员</span>
+            <span class="tag green">FSMS 注册审核员</span><span class="tag green">CQO 企业首席质量官</span>
+            <span class="tag green">高级人工智能训练师</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 联系 -->
+  <section class="contact reveal">
+    <div class="c-item"><span class="ic">📧</span><a href="mailto:2461480547@qq.com">2461480547@qq.com</a></div>
+    <div class="c-item"><span class="ic">📱</span><span>15755211200</span></div>
+    <div class="c-item"><span class="ic">📍</span><span>中国 · 深圳</span></div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 滚动游标 */
+  const cursor = document.getElementById('scrollCursor');
+  function updateCursor() {
+    const h = document.documentElement;
+    const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    cursor.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', updateCursor, { passive: true });
+  updateCursor();
+
+  /* 入场 —— 描边书写式揭示 */
+  const reveals = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  /* KPI 计数 */
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count, 10);
+    if (reduceMotion) { el.textContent = target; return; }
+    const dur = 1600, start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const numIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); numIO.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.num[data-count]').forEach(el => numIO.observe(el));
+
+
+  /* =====================================================
+     控制图 SVG —— 曲线描边绘制 + 数据点落点 + 中心徽标
+     ===================================================== */
+  const svg = document.getElementById('ctrlChart');
+  const path = document.getElementById('ctrlPath');
+  const dotsG = document.getElementById('ctrlDots');
+  const badgeG = document.getElementById('centerBadge');
+  const W = 400, H = 400;
+  const x0 = 50, x1 = 360, yc = 200;
+
+  // 一条「受控但有小波动」的测量曲线：在 CL=200 附近微幅波动，体现"过程受控"
+  const data = [198, 202, 196, 205, 201, 199, 204, 200, 197, 203, 200, 198];
+  const n = data.length;
+  const xs = i => x0 + (i / (n - 1)) * (x1 - x0);
+
+  // 生成路径
+  let d = '';
+  data.forEach((y, i) => {
+    d += (i === 0 ? 'M' : 'L') + xs(i).toFixed(1) + ' ' + y.toFixed(1);
+  });
+  path.setAttribute('d', d);
+  const pathLen = path.getTotalLength();
+
+  // 数据点（先隐藏，落点动画时逐个显示）
+  const dots = [];
+  data.forEach((y, i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', xs(i)); c.setAttribute('cy', y);
+    c.setAttribute('r', 4.5);
+    c.setAttribute('fill', '#b9760a');
+    c.setAttribute('opacity', 0);
+    c.style.transformOrigin = xs(i) + 'px ' + y + 'px';
+    dotsG.appendChild(c);
+    dots.push(c);
+  });
+
+  // 中心徽标：圆形 + 文字「SPC / 受控」
+  function buildBadge() {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', 205); c.setAttribute('cy', 200); c.setAttribute('r', 30);
+    c.setAttribute('fill', 'rgba(185,118,10,0.07)');
+    c.setAttribute('stroke', 'rgba(185,118,10,0.4)');
+    c.setAttribute('opacity', 0);
+    badgeG.appendChild(c);
+    const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t1.setAttribute('x', 205); t1.setAttribute('y', 197);
+    t1.setAttribute('text-anchor', 'middle'); t1.setAttribute('font-size', '11');
+    t1.setAttribute('fill', '#b9760a'); t1.setAttribute('font-family', 'IBM Plex Mono, monospace');
+    t1.textContent = 'SPC';
+    t1.setAttribute('opacity', 0);
+    badgeG.appendChild(t1);
+    const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t2.setAttribute('x', 205); t2.setAttribute('y', 215);
+    t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('font-size', '10');
+    t2.setAttribute('fill', '#6b6255'); t2.setAttribute('font-family', 'Noto Sans SC, sans-serif');
+    t2.textContent = '过程受控';
+    t2.setAttribute('opacity', 0);
+    badgeG.appendChild(t2);
+    return [c, t1, t2];
+  }
+  const badgeEls = buildBadge();
+
+  function runChart() {
+    if (reduceMotion) {
+      path.style.strokeDasharray = pathLen;
+      path.style.strokeDashoffset = 0;
+      dots.forEach(dt => dt.setAttribute('opacity', 1));
+      badgeEls.forEach(el => el.setAttribute('opacity', 1));
+      return;
+    }
+    // 1. 曲线描边
+    path.style.strokeDasharray = pathLen;
+    path.style.strokeDashoffset = pathLen;
+    path.style.transition = 'stroke-dashoffset 1.8s ' + 'cubic-bezier(0.65,0,0.35,1)';
+    path.getBoundingClientRect();
+    path.style.strokeDashoffset = 0;
+
+    // 2. 数据点逐个落点（错峰弹跳）
+    dots.forEach((dt, i) => {
+      dt.style.transition = 'opacity 0.2s ease';
+      setTimeout(() => {
+        dt.setAttribute('opacity', 1);
+        dt.animate(
+          [{ transform: 'scale(0)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }],
+          { duration: 500, easing: 'cubic-bezier(0.34,1.56,0.64,1)', delay: 0 }
+        );
+      }, 600 + i * 140);
+    });
+
+    // 3. 中心徽标淡入
+    setTimeout(() => {
+      badgeEls.forEach(el => { el.setAttribute('opacity', 1); });
+    }, 1800);
+  }
+
+  const chartIO = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) { runChart(); chartIO.disconnect(); }
+  }, { threshold: 0.3 });
+  chartIO.observe(svg);
+
+  /* =====================================================
+     6. 甘特图交互（行业经验）
+     ===================================================== */
+  const ganttDetail = document.getElementById('ganttDetail');
+  function renderIndustryTimeline() {
+    const serial = ym => { const [y,m] = ym.split('.').map(Number); return y*12+m-1; };
+    const stamp = n => `${Math.floor(n/12)}.${String(n%12+1).padStart(2,'0')}`;
+    const periods = [
+      ['医药行业','2019.06','2020.06','无菌注射剂 / 粉针剂 / 片剂 · GMP 合规'],
+      ['化工行业','2020.07','2022.10','食品生物化工（发酵）· BRCGS食品安全标准管理'],
+      ['汽车行业','2022.11','2023.05','汽车粉末材料 · IATF16949'],
+      ['家具行业','2023.07','2026.01','木质 / 板式 / 金属 / 软体家具质量管理']
+    ].map(([name,start,end,detail]) => ({name,start:serial(start),end:serial(end),detail})).sort((a,b) => a.start-b.start);
+    const first = periods[0].start, last = Math.max(...periods.map(p => p.end));
+    const percent = months => `${months*100/(last-first+1)}%`;
+    const chart = document.getElementById('industryTimeline');
+    chart.style.setProperty('--month-step',percent(1));
+    const axis = chart.querySelector('.industry-axis'), rows = chart.querySelector('.industry-rows');
+    for (const month of [first, Math.floor((first+last)/2), last]) {
+      const tick = document.createElement('span'), label = document.createElement('span');
+      tick.className = 'industry-tick'; tick.style.left = percent(month-first);
+      label.textContent = stamp(month); tick.append(label); axis.append(tick);
+    }
+    for (const {name,start,end,detail} of periods) {
+      const row = document.createElement('button'); row.type = 'button'; row.className = 'gantt-row';
+      row.setAttribute('aria-controls',ganttDetail.id);
+      row.innerHTML = '<strong></strong><span class="industry-date"></span><span class="industry-track" aria-hidden="true"><span class="g-bar"></span></span>';
+      const range = `${stamp(start)}—${stamp(end)}`, duration = end-start+1;
+      row.querySelector('strong').textContent = name;
+      row.querySelector('.industry-date').textContent = range;
+      const bar = row.querySelector('.g-bar');
+      bar.style.left = percent(start-first); bar.style.width = percent(duration);
+      rows.append(row);
+      bind(row, () => {
+        ganttDetail.textContent = `${name} · ${range}（${duration} 个月）｜ ${detail}`;
+        motion(bar,[{opacity:.6},{opacity:1}]);
+      }, `${name}，${range}`);
+    }
+  }
+
+
+  /* =====================================================
+     8. 矩阵图交互（认证经验）
+     ===================================================== */
+  const matrixDetail = document.getElementById('matrixDetail');
+  const matrixCells = document.querySelectorAll('.matrix-cell');
+  const matrixMap = {
+    'sys-lead': '体系认证 · 主导：ISO9001 / 14001 / 45001 · IATF16949 · BRCGS',
+    'sys-run': '体系认证 · 推行：ISO50001 / 17025 · ISO22000 · HACCP · FSC',
+    'sys-join': '体系认证 · 完成：绿色工厂 / 供应链 · 社会责任',
+    'prod-lead': '产品认证 · 主导：UL · 有害物质 · 环境标志 · 绿色产品',
+    'prod-run': '产品认证 · 推行：碳中和 · 碳足迹 · 生态产品',
+    'prod-join': '产品认证 · 完成：Halal 清真 · Kosher 犹太 · 国际标准标志',
+    'svc-lead': '服务认证 · 主导：售后服务 · 顾客满意度',
+    'svc-run': '服务 / 资质 · 推行：售后完善程度',
+    'svc-join': '工商资质 · 完成：食品经营许可证 · 医疗器械Ⅰ/Ⅱ类'
+  };
+  matrixCells.forEach(c => {
+    c.addEventListener('mouseenter', () => {
+      matrixCells.forEach(o => o.classList.add('dim'));
+      c.classList.remove('dim');
+      matrixDetail.textContent = matrixMap[c.dataset.cell] || '';
+    });
+    c.addEventListener('mouseleave', () => {
+      matrixCells.forEach(o => o.classList.remove('dim'));
+      matrixDetail.textContent = '悬停矩阵单元，高亮对应认证组合';
+    });
+    c.addEventListener('click', () => {
+      matrixCells.forEach(o => o.classList.remove('dim'));
+      matrixDetail.textContent = matrixMap[c.dataset.cell] || '';
+    });
+  });
+
+  /* =====================================================
+     9. 技能雷达图（SVG 绘制 + 顶点交互）
+     ===================================================== */
+  const radar = document.getElementById('skillRadar');
+  const rGrid = document.getElementById('radarGrid');
+  const rShape = document.getElementById('radarShape');
+  const rVerts = document.getElementById('radarVerts');
+  const Rcx = 170, Rcy = 170, RR = 130;
+  const skillDims = [
+    { label: '质量工具', v: 0.92, detail: 'APQP / MSA / FMEA / SPC / 8D / AQL' },
+    { label: '体系管理', v: 0.96, detail: '多体系整合 · 0-1 搭建 · 管理评审' },
+    { label: '审核认证', v: 0.90, detail: 'QMS / EMS / OHMS / FSMS 注册审核员' },
+    { label: '技术技能', v: 0.74, detail: 'Python · AIGC · Agent 智能体' },
+    { label: 'AI 应用', v: 0.80, detail: '大模型应用 · 深度 / 循环神经网络' },
+    { label: '合规管理', v: 0.88, detail: '法规符合性 · 风险管控' }
+  ];
+  const rn = skillDims.length;
+
+  function rPoint(i, r, scale = 1) {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / rn;
+    return [Rcx + Math.cos(ang) * r * scale, Rcy + Math.sin(ang) * r * scale];
+  }
+  // 网格环
+  [0.25, 0.5, 0.75, 1].forEach(ring => {
+    const pts = [];
+    for (let i = 0; i < rn; i++) pts.push(rPoint(i, RR, ring).join(','));
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', pts.join(' '));
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', 'rgba(74,66,56,0.16)');
+    rGrid.appendChild(poly);
+  });
+  // 轴线 + 标签
+  const radarDetailEl = (function(){
+    let el = document.getElementById('radarDetail');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'radarDetail';
+      el.style.cssText = 'text-align:center;font-size:var(--fs-sm);color:var(--accent);margin-top:12px;';
+      radar.closest('.panel').appendChild(el);
+    }
+    el.textContent = '悬停雷达图顶点，查看能力维度';
+    return el;
+  })();
+
+  for (let i = 0; i < rn; i++) {
+    const [x, y] = rPoint(i, RR);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', Rcx); line.setAttribute('y1', Rcy);
+    line.setAttribute('x2', x); line.setAttribute('y2', y);
+    line.setAttribute('stroke', 'rgba(74,66,56,0.14)');
+    rGrid.appendChild(line);
+
+    const [lx, ly] = rPoint(i, RR + 22);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', lx); t.setAttribute('y', ly);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-size', '12');
+    t.setAttribute('fill', '#6b6255');
+    t.setAttribute('font-family', 'Noto Sans SC, sans-serif');
+    t.textContent = skillDims[i].label;
+    rGrid.appendChild(t);
+  }
+  function drawRadar(scale = 1) {
+    const pts = [];
+    for (let i = 0; i < rn; i++) pts.push(rPoint(i, RR, skillDims[i].v * scale).join(','));
+    rShape.setAttribute('points', pts.join(' '));
+    rVerts.innerHTML = '';
+    for (let i = 0; i < rn; i++) {
+      const [dx, dy] = rPoint(i, RR, skillDims[i].v * scale);
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', dx); c.setAttribute('cy', dy); c.setAttribute('r', '5');
+      c.setAttribute('fill', '#b9760a');
+      c.setAttribute('class', 'radar-vertex');
+      c.dataset.idx = i;
+      c.addEventListener('mouseenter', () => { radarDetailEl.textContent = skillDims[i].detail; });
+      c.addEventListener('mouseleave', () => { radarDetailEl.textContent = '悬停雷达图顶点，查看能力维度'; });
+      c.addEventListener('click', () => { radarDetailEl.textContent = skillDims[i].detail; });
+      rVerts.appendChild(c);
+    }
+  }
+  // 顶点只创建一次，键盘焦点不会随重绘丢失。
+  drawRadar(1);
+  const ns='http://www.w3.org/2000/svg', all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+  const quiet=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(type,attrs,parent){const e=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v); parent.append(e);return e;}
+  function motion(el,frames,duration=650){if(!quiet() && el.animate)el.animate(frames,{duration,easing:'cubic-bezier(.2,.72,.22,1)'});}
+  function pen(path){const len=path.getTotalLength();motion(path,[{strokeDasharray:len,strokeDashoffset:len},{strokeDasharray:len,strokeDashoffset:0}],720);}
+  function sheet(svg){let g=svg.querySelector('.reading-layer');if(!g)g=mark('g',{'class':'reading-layer','aria-hidden':'true','pointer-events':'none'},svg);g.replaceChildren();return g;}
+  function line(g,d){const p=mark('path',{d,fill:'none',stroke:'#a05a30','stroke-width':2.6,'stroke-linecap':'round'},g);pen(p);return p;}
+  // 每个词的字形编码决定铜版线纹；相同词保留相同印记，不用随机粒子。
+  let lastSeal;
+  function fingerprint(el,label,ev){if(quiet())return;lastSeal?.remove();const box=el.getBoundingClientRect(),p=ev?.detail>0?ev:null;
+    const seal=document.createElementNS(ns,'svg');seal.classList.add('ink-seal');seal.setAttribute('aria-hidden','true');seal.setAttribute('viewBox','-62 -62 124 124');
+    seal.style.left=(p?p.clientX:box.left+box.width/2)+'px';seal.style.top=(p?p.clientY:box.top+box.height/2)+'px';document.body.append(seal);lastSeal=seal;
+    const hash=Array.from(label).reduce((a,c)=>(Math.imul(a,31)+c.codePointAt(0))>>>0,7), n=4+hash%8;
+    for(let j=0;j<3;j++){let d='';for(let i=0;i<=300;i++){const a=2*Math.PI*i/300,r=32+5*j+8*Math.cos(n*a+j*.55+(hash%37)/13);d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2);}const path=mark('path',{d:d+'Z',fill:'none',stroke:j===1?'#225b49':'#a66237','stroke-width':1.1},seal);pen(path);}
+    motion(seal,[{opacity:0,transform:'translate(-50%,-50%) scale(.65)'},{opacity:.82,offset:.30},{opacity:0,transform:'translate(-50%,-50%) scale(1.16)'}],800);setTimeout(()=>seal.remove(),795);
+  }
+  const panels=all('.section-head + .panel');
+  function live(el){el.setAttribute('aria-live','polite');el.setAttribute('aria-atomic','true');return el;}
+  [ganttDetail,matrixDetail,radarDetailEl].forEach(live);
+  ganttDetail.textContent='点选行业，查看时间和工作内容。';matrixDetail.textContent='点选交叉单元，查看该类别与参与程度。';radarDetailEl.textContent='点选词条或图上的维度，查看对应能力。';
+  function group(el){return el.closest('.panel,.hero,.kpi-strip')||document.body;}
+  function bind(el,fn,title){el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-pressed','false');el.classList.add('entry');if(title)el.setAttribute('aria-label',title);
+    el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+    el.addEventListener('click',e=>{const area=group(el);all('.entry[aria-pressed="true"]',area).forEach(x=>x.setAttribute('aria-pressed','false'));el.setAttribute('aria-pressed','true');const label=title||el.textContent.trim();fn(label);fingerprint(el,label,e);});}
+  // 替换旧悬停监听器，选定的详情不会在指针移出时消失。
+  function fresh(e){const n=e.cloneNode(true);e.replaceWith(n);return n;}
+  function bindPlate(selector, select) {
+    const buttons = all(selector);
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === 0));
+      button.addEventListener('click', event => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        select(button, i);
+        fingerprint(button, button.textContent.trim(), event);
+      });
+    });
+  }
+  const archiveFile = document.querySelector('.archive-file');
+  bindPlate('.archive-branches button', (button, i) => {
+    const route = document.querySelector('.lit-route');
+    route.setAttribute('d', `M20 0V${50 + 76 * Math.floor(i / 2)}H${i % 2 ? 40 : 0}`);
+    motion(route, [{opacity:.6},{opacity:1}]);
+    archiveFile.querySelector('h3').textContent = button.firstChild.textContent;
+    archiveFile.querySelector('p').textContent = button.dataset.info;
+  });
+  renderIndustryTimeline();
+  bindPlate('.rate-row', button => {
+    document.querySelector('.rate-detail').textContent = button.dataset.scope + '：' + button.querySelector('strong').textContent;
+  });
+  all('.matrix-cell').map(fresh).forEach(el=>bind(el,()=>{matrixDetail.textContent=matrixMap[el.dataset.cell];const r=el.querySelector('rect'),x=+r.getAttribute('x'),y=+r.getAttribute('y'),w=+r.getAttribute('width'),h=+r.getAttribute('height'),g=sheet(el.ownerSVGElement);line(g,`M${x+w/2} 40V${y-3} M48 ${y+h/2}H${x-4}`);line(g,`M${x+12} ${y}h-12v12 M${x+w-12} ${y+h}h12v-12`);},matrixMap[el.dataset.cell]));
+  function radarRead(i,word){if(!word)note.remove();const g=sheet(radar),[x,y]=rPoint(i,RR,skillDims[i].v),angle=-Math.PI/2+i*Math.PI/3;
+    const arc=a=>[170+124*Math.cos(a),170+124*Math.sin(a)].join(' ');mark('path',{d:`M170 170L${arc(angle-.28)} A124 124 0 0 1 ${arc(angle+.28)}Z`,fill:'#ac6b3527'},g);line(g,`M170 170L${x} ${y}`);mark('circle',{cx:x,cy:y,r:9,fill:'none',stroke:'#99582f','stroke-width':2},g);radarDetailEl.textContent=(word?word+' ｜ ':'')+skillDims[i].label+'：'+skillDims[i].detail;}
+  all('.radar-vertex').map(fresh).forEach((dot,i)=>{
+    const target=mark('g',{'class':'radar-vertex'},rVerts);
+    mark('circle',{cx:dot.getAttribute('cx'),cy:dot.getAttribute('cy'),r:32,'class':'radar-hit'},target);
+    dot.removeAttribute('class');target.append(dot);bind(target,()=>radarRead(i),skillDims[i].label);
+  });
+  all('#radarGrid text').forEach((el,i)=>{el.style.cursor='pointer';el.addEventListener('click',()=>all('.radar-vertex')[i].dispatchEvent(new MouseEvent('click',{bubbles:true})));});
+  const note=document.createElement('output');note.className='keyword-note';live(note);
+  all('.tag').forEach(el=>{const word=el.textContent.trim(),i=el.classList.contains('gold')?(/AIGC|神经|智能体/.test(word)?4:3):el.classList.contains('green')?(/训练师/.test(word)?4:/首席/.test(word)?1:2):(/16949/.test(word)?1:0);
+    bind(el,()=>{radarRead(i,word);el.closest('.cert-group').append(note);note.textContent=word+'　／　'+skillDims[i].label;motion(note,[{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}]);});});
+  // 用原控制图的示意采样展示指针位置，不把示意曲线当作履历业绩。
+  const chartbox=svg.closest('.chart-box');chartbox.removeAttribute('aria-hidden');const slider=document.createElement('input');slider.type='range';slider.min=1;slider.max=data.length;slider.value=6;slider.setAttribute('aria-label','查看控制图示意采样');const readout=document.createElement('div');readout.className='sample-note';chartbox.append(slider,readout);
+  function sample(i,word=''){const g=sheet(svg),x=xs(i);const p=line(g,`M${x} 120V280`);p.setAttribute('stroke','#f1bb8e');mark('circle',{cx:x,cy:data[i],r:10,fill:'none',stroke:'#fff4da','stroke-width':2},g);slider.value=i+1;readout.textContent=(word?word+' · ':'')+'示意采样 '+String(i+1).padStart(2,'0')+' / '+data.length;}
+  slider.addEventListener('input',()=>{all('.role-tag[aria-pressed="true"]').forEach(el=>el.setAttribute('aria-pressed','false'));sample(+slider.value-1);});sample(5);all('.role-tag').forEach((el,i)=>bind(el,w=>sample(i*3,w)));
+  all('.kpi').forEach(el=>bind(el,()=>{const track=el.querySelector('.kpi-label');motion(track,[{transform:'scaleX(.12)',transformOrigin:'left'},{transform:'scaleX(1)',transformOrigin:'left'}]);}));
+  all('.tool-fig svg[role="img"]').forEach(e=>e.setAttribute('role','group'));
+  // 首次进入视口时显影，控件和读数不移动。
+  if('IntersectionObserver' in window){const entryIO=new IntersectionObserver(es=>es.forEach(({isIntersecting,target})=>{if(!isIntersecting)return;entryIO.unobserve(target);const i=panels.indexOf(target);const parts=all(['.archive-bus','.g-bar','.rate-row circle','.matrix-cell','#radarShape'][i],target);parts.forEach((p,k)=>{p.style.transformBox='fill-box';p.style.transformOrigin=i===2?'center':'left';const from=['none','none','rotate(-7deg)','translateY(5px)','scale(.84)'][i];motion(p,[{opacity:.35,transform:from},{opacity:1,transform:'none'}],420+k*50);});}),{threshold:.06});panels.forEach(p=>entryIO.observe(p));}
+})();
+</script>
+</body>
+</html>
